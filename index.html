@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f8ff" />
+    <meta name="description" content="一个简洁清新的待办事项清单，帮助你一步步完成每天的重要事情。" />
+    <title>慢慢来 · 待办清单</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="慢慢来，返回顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M8 16.5 13.2 22 24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <span class="brand-name">慢慢来<span class="brand-dot">.</span></span>
+        </a>
+      </header>
+
+      <section class="welcome" id="top" aria-labelledby="page-title">
+        <div class="welcome-copy">
+          <h1 id="page-title"><span class="title-icon" aria-hidden="true">✿</span>把重要的事，<br class="mobile-break" />一件件完成<span class="title-period">。</span></h1>
+          <p class="welcome-note">不必一次做完所有事，先从一件开始就好。</p>
+        </div>
+        <div class="progress-card" aria-label="今日完成进度">
+          <div class="progress-ring" id="progress-ring" role="img" aria-label="完成进度 0%">
+            <span class="progress-number" id="progress-percent">0<span>%</span></span>
+          </div>
+          <div class="progress-copy">
+            <span class="progress-label">今日进度</span>
+            <strong id="progress-caption">开始你的第一步</strong>
+            <span class="progress-subtitle" id="progress-subtitle">完成一件小事，积累一点成就感</span>
+          </div>
+          <span class="progress-decoration" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="待办事项管理">
+        <aside class="sidebar">
+          <div class="summary-card">
+            <div class="summary-heading">
+              <span class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h10A2.25 2.25 0 0 1 19.25 6v14.25L12 16.5l-7.25 3.75V6A2.25 2.25 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8h6M9 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="summary-kicker">清单概览</span>
+            </div>
+            <div class="summary-stats">
+              <div class="stat-row"><span class="stat-label"><span class="stat-dot dot-blue"></span>未完成</span><strong id="active-count">0</strong></div>
+              <div class="stat-row"><span class="stat-label"><span class="stat-dot dot-green"></span>已完成</span><strong id="completed-count">0</strong></div>
+            </div>
+            <div class="summary-bottom">
+              <div class="summary-divider"></div>
+              <p class="gentle-reminder"><span aria-hidden="true">☁</span> 每一步，都算数。</p>
+            </div>
+          </div>
+          <section class="calendar-card" aria-label="日历">
+            <div class="calendar-heading">
+              <div class="calendar-navigation">
+                <button class="month-button" id="previous-month" type="button" aria-label="上一个月">‹</button>
+                <strong id="calendar-month"></strong>
+                <button class="month-button" id="next-month" type="button" aria-label="下一个月">›</button>
+              </div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+            </div>
+            <div class="calendar-days" id="calendar-days" role="grid" aria-label="月历日期"></div>
+            <button class="calendar-legend" id="go-today" type="button" aria-label="返回今天"><span class="legend-dot"></span>今天</button>
+          </section>
+        </aside>
+
+        <section class="tasks-panel" aria-labelledby="tasks-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">MY TASKS</p>
+              <h2 id="tasks-title">我的待办</h2>
+            </div>
+            <span class="task-total" id="task-total">0 项</span>
+          </div>
+
+          <form class="add-form" id="add-form">
+            <label class="visually-hidden" for="task-input">输入新的待办事项</label>
+            <span class="input-plus" aria-hidden="true">+</span>
+            <input id="task-input" name="task" type="text" maxlength="160" placeholder="今天要做什么？" autocomplete="off" required />
+            <label class="visually-hidden" for="task-priority">任务优先级</label>
+            <select class="priority-select" id="task-priority" aria-label="新任务优先级">
+              <option value="high">高</option><option value="medium" selected>中</option><option value="low">低</option>
+            </select>
+            <button class="add-button" type="submit"><span class="button-plus" aria-hidden="true">+</span><span>添加任务</span></button>
+            <div class="task-suggestions" id="task-suggestions" role="listbox" aria-label="已添加过的任务" hidden></div>
+          </form>
+
+          <div class="list-toolbar">
+            <div class="filter-tabs" role="group" aria-label="筛选任务">
+              <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+              <button class="filter-tab" type="button" data-filter="active" aria-pressed="false">进行中</button>
+              <button class="filter-tab" type="button" data-filter="completed" aria-pressed="false">已完成</button>
+            </div>
+            <button class="clear-button" type="button" id="clear-completed" hidden>清空已完成</button>
+          </div>
+
+          <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals text"></ul>
+          <div class="empty-state" id="empty-state">
+            <span class="empty-art" aria-hidden="true">
+              <span class="empty-sun"></span><span class="empty-page"><i></i><i></i><i></i></span><span class="empty-leaf">✦</span>
+            </span>
+            <strong id="empty-title">清单还是空的</strong>
+            <p id="empty-copy">写下第一件想做的事，让今天有个好开始。</p>
+          </div>
+          <footer class="list-footer"><span class="local-note"><span aria-hidden="true">◉</span> 已自动保存在本地</span></footer>
+        </section>
+      </section>
+      <footer class="page-footer">用一点点耐心，照顾好自己的每一天 <span aria-hidden="true">♡</span></footer>
+    </main>
+  </body>
+</html>
